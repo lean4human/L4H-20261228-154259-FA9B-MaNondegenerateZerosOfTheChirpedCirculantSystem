@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At h=1 the dimension is three, with exactly two real phases. h=0 is excluded and even sizes are absent.",
+      "clause": "odd",
+      "conclusion": "The assertion applies to all odd sizes, including composite odd dimensions; the finite reported solution range is only background.",
+      "definitions": "MaPhases h is a function on h+1 rows and h positive-frequency phases, which is the gauge-fixed source space.",
+      "dependencies": "Lean uses natural-number arithmetic and finite indices; the dimension h(h+1) is certified by finite function-space rank.",
+      "hypotheses": "The restriction h≥1 excludes the zero-dimensional phase space and matches odd n≥3; no primality restriction is added.",
+      "nonvacuity": "For every h≥1 the domain includes the all-zero phase array; the source's dimension-three and larger finite calculations supply context.",
+      "quantifiers": "Every positive integer h determines precisely one odd dimension n=2h+1≥3, and every odd integer in that range arises uniquely.",
+      "scope_and_credit": "Qiyuan Ma, fixed Zenodo edition 24246318, Section 5.1 page 6, first sentence of Conjecture 11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For h=1 the two paired frequencies are 1 and 2, and one increasing pair gives one complex equation. The zero-frequency phase contributes the constant one.",
+      "clause": "system",
+      "conclusion": "Every complex residual is exactly zero, equivalently its real and imaginary parts vanish by the independent Lean zero equivalence.",
+      "definitions": "The kernel adds paired frequencies with their shared phase and the constant one, divided by n; the equation sums the first kernel times the conjugate second kernel.",
+      "dependencies": "Uses finite sums, complex arithmetic and exponential, and real-linear complex conjugation; all formulas are directly definitional.",
+      "hypotheses": "Every phase is real, the paired complex exponentials have modulus one and constant mode is fixed. Orthogonality is the exact E_ij condition from Theorem 5.",
+      "nonvacuity": "Complex kernels and all residuals are defined for every real input since n=2h+1 is nonzero. There is no hidden existence premise.",
+      "quantifiers": "Each row has h free phases and the function equality to zero quantifies all strictly increasing row pairs i,j.",
+      "scope_and_credit": "Qiyuan Ma, Definition 3, Theorem 5 and Remark 6 on pages 2–3 of the same original, supplying the precise system.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h=1 the unique pair i=0,j=1 gives (3−1)*2=4≡1 modulo 3. At d=0 the coefficient is one for any pair.",
+      "clause": "chirp",
+      "conclusion": "The frozen exponent is precisely the source chirp difference power, not a separately optimized parameter or a different basis family.",
+      "definitions": "The exponent uses n+i−j times h+1 times d squared, with h+1 the inverse of two modulo n. The added n is a full root period.",
+      "dependencies": "Uses the complex exponential and pow_add/pow_mul. The local maRoot_order and maChirp_shift checks depend only on the standard axioms.",
+      "hypotheses": "For i<j≤h, n+i≥j and the natural subtraction represents an ordinary nonnegative shifted exponent. The exact root period is formally verified.",
+      "nonvacuity": "The explicit root exp(2πi/n) is nonzero and satisfies its nth power equals one; the h=1 shift identity is exact.",
+      "quantifiers": "The coefficient is computed for each strict row pair and every Fourier index d in Fin (2h+1), with no extra free chirp.",
+      "scope_and_credit": "Ma fixes the chirps in Conjecture 11; later prime reductions on page 7 change the parameter choice and do not replace this claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At h=1 both input and output have real dimension two. A zero with singular derivative would fail the stated condition even if an orthogonal basis exists.",
+      "clause": "regular",
+      "conclusion": "The derivative must be injective and surjective; equality of finite real dimensions makes this the nonsingular square Jacobian condition.",
+      "definitions": "HasFDerivAt is the Fréchet derivative over the reals. A complex coordinate is a two-dimensional real space and each pair supplies two real equations.",
+      "dependencies": "Uses Mathlib real Fréchet derivatives and continuous linear maps; the local real rank and smoothness checks use the standard axioms and no numerical solver.",
+      "hypotheses": "Real smoothness is available from complex exponential, finite sums and conjugation as a real-linear map. The derivative is well-defined and finite-dimensional.",
+      "nonvacuity": "The two function spaces are actual finite-dimensional real normed spaces with identical positive dimension h(h+1), formally verified independently.",
+      "quantifiers": "The derivative is chosen at the same zero phase array and is required bijective on the entire real input and output spaces.",
+      "scope_and_credit": "Ma's Conjecture 11 first sentence is stronger than the general symmetric unitary basis question of Girard and colleagues and the family results of Levick–Rahaman.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e9db7375d890e0e97126672110c12c6d959f7533b03c9eb759e859606ef7c4bd",
+  "repository": "lean4human/L4H-20261228-154259-FA9B-MaNondegenerateZerosOfTheChirpedCirculantSystem",
+  "reviewer_operation": "site-review-fFplrSxENt1jHSlLc4hv1ZvWIDuULOMiPgisgn54Uc8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The assigned first sentence says every odd n from three onward, c_i=i, and a nondegenerate real zero of F_n. The precise positive Fourier convention, even frequencies and fixed constant phase are in Definition 3 and Remark 6. Theorem 5 defines E_ij with conjugation in the second factor and the modular inverse of two. Lean indexes n as 2h+1, pairs frequencies r+1 and n−r−1, and takes only i<j. Two real coordinates of each complex E_ij are the residual. Independent Lean checks equal real dimension and smoothness; the derivative being bijective is exactly nonsingularity of that real square Jacobian. Both formal material digests match. The separate general basis consequence is not used as an equivalence or as a premise.",
+  "source_digest": "128674ff2ff39b5103906ffc6df9318c855adcca8b7fbf8e82519d31c305f417",
+  "target_id": "proposition"
+}

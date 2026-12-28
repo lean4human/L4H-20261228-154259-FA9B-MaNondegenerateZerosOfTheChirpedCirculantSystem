@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "3223f2fab1a5e5863d7a6a75d35377b113eaad1af486a477e4658cbc39c522ee",
-      "source": {
-        "revision": "3155f58f3c2d21e4f0953d70a82823d13f7a961f",
-        "path": "README.md",
-        "sha256": "128674ff2ff39b5103906ffc6df9318c855adcca8b7fbf8e82519d31c305f417",
-        "authors": [
-          "Qiyuan Ma"
-        ],
-        "locator": "Section 5.1, page 6, Conjecture 11, first sentence on a nondegenerate real solution",
-        "prior_credit": "Girard, Leung, Levick, Li, Paulsen, Poon and Watrous related the channel rank to orthogonal bases and treated even dimensions and dimension three. Levick and Rahaman treated a family of prime dimensions. Ma introduced the specified phase system and gave finite certificates."
-      },
       "reading": {
         "en": {
           "statement": "For every odd integer $n=2h+1\\ge 3$, does Ma’s chirped circulant system with $c_i=i$ have a nondegenerate real zero? More precisely, is there a real phase array $\\theta$ with $E_{ij}(\\theta)=0$ for every $0\\le i<j\\le h$ such that the real derivative of $\\theta\\mapsto (E_{ij}(\\theta))_{i<j}$ at this array is bijective?",
@@ -35,7 +23,43 @@
           "title": "Ma 关于奇数维啁啾循环矩阵方程组非退化零点的猜想",
           "value": "若猜想成立，同一个指定的矩阵族就能在每个奇数维数给出所需的基。方程受到微小扰动时，还能在局部调整相位来补偿。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Dimension one and even dimensions are excluded. At dimension three there are two phases and one complex equation. The two nonzero frequencies are one and two. The exponent coefficient for the unique row pair reduces to one modulo three.",
+        "correspondence": {
+          "conclusion": "The residual vanishes on every strictly increasing pair of row indices. Its derivative at the same point is a bijective continuous real linear map.",
+          "correspondence": "Every nonzero frequency belongs to precisely one positive and negative pair. The two terms in each pair have the same phase. The constant contributes one before division by the dimension. Adding the dimension before subtracting the larger row index avoids truncated subtraction and leaves the root power unchanged. Half-size plus one inverts two modulo the odd dimension. Treating the complex codomain as a real space gives two coordinates for each pair, hence as many outputs as free phases. A bijective real derivative is equivalent to a nonsingular real Jacobian. Conversely the real and imaginary coordinate derivatives assemble into this map.",
+          "definitions": "Definition 3 uses the positive Fourier sign and even unimodular spectra. Theorem 5 conjugates the second kernel in each overlap. Remark 6 fixes the zero frequency at one, pairs the opposite frequencies and uses the real and imaginary parts above the diagonal.",
+          "hypotheses": "A positive half-size parameter indexes exactly the odd dimensions from three onward. Row indices start at zero. Every row has one free real phase for each positive frequency through the half-size. All spectra have their constant phase fixed. There is no primality restriction.",
+          "reviewer": "site-review-fFplrSxENt1jHSlLc4hv1ZvWIDuULOMiPgisgn54Uc8",
+          "scope": "This point is the prescribed-system assertion only. The basis consequence permits other constructions. The prime reduction later in the paper changes the choice of chirps.",
+          "source_statement": "The first sentence of Conjecture 11 asserts a nondegenerate real zero of the system in Remark 6 for each odd dimension from three onward with the chirp of each row fixed to its index."
+        },
+        "dependencies": "Mathlib real and complex arithmetic, complex exponential and conjugation, finite sums, normed function spaces and the real Fréchet derivative. The source formulas come from Section 2.",
+        "domains": "Finite rows, strictly ordered pairs, real phases, complex-valued kernels and a derivative over the reals. No zero phase variable is introduced for frequency zero.",
+        "evidence": {
+          "audit_sha256": "333d38851684b85c7ca75735171f76a10e0baf88561dc0b58e05046a68381007",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e9db7375d890e0e97126672110c12c6d959f7533b03c9eb759e859606ef7c4bd"
+        },
+        "nonvacuity": "Each positive half-size admits the zero phase array as an input. The input and output have equal positive real dimension. Ma reports certificates of solutions for the first thirty-three odd sizes starting at three.",
+        "preparer": "site-publication-3155f58f3c2d21e4f0953d70a82823d13f7a961f",
+        "reviewer": "site-review-fFplrSxENt1jHSlLc4hv1ZvWIDuULOMiPgisgn54Uc8",
+        "source_sha256": "128674ff2ff39b5103906ffc6df9318c855adcca8b7fbf8e82519d31c305f417",
+        "target_digest": "3223f2fab1a5e5863d7a6a75d35377b113eaad1af486a477e4658cbc39c522ee"
+      },
+      "source": {
+        "authors": [
+          "Qiyuan Ma"
+        ],
+        "locator": "Section 5.1, page 6, Conjecture 11, first sentence on a nondegenerate real solution",
+        "path": "README.md",
+        "prior_credit": "Girard, Leung, Levick, Li, Paulsen, Poon and Watrous related the channel rank to orthogonal bases and treated even dimensions and dimension three. Levick and Rahaman treated a family of prime dimensions. Ma introduced the specified phase system and gave finite certificates.",
+        "revision": "3155f58f3c2d21e4f0953d70a82823d13f7a961f",
+        "sha256": "128674ff2ff39b5103906ffc6df9318c855adcca8b7fbf8e82519d31c305f417"
+      },
+      "state": "ready",
+      "target_digest": "3223f2fab1a5e5863d7a6a75d35377b113eaad1af486a477e4658cbc39c522ee"
     }
   }
 }
