@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every odd $n\\ge 3$",
+      "id": "odd",
+      "lean_fragment": "∀ h : ℕ, 1 ≤ h → ∃ θ : MaPhases h,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the system $F_n=0$",
+      "id": "system",
+      "lean_fragment": "maEquations θ = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $c_i=i$",
+      "id": "chirp",
+      "lean_fragment": "maRoot h ^ ((2 * h + 1 + i.val - j.val) * (h + 1) * d.val ^ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a nondegenerate real solution",
+      "id": "regular",
+      "lean_fragment": "∃ D : MaPhases h →L[ℝ] (MaPairs h → ℂ),\n        HasFDerivAt maEquations D θ ∧ Function.Bijective D",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3155f58f3c2d21e4f0953d70a82823d13f7a961f",
+  "reading": {
+    "en": {
+      "contribution": "The formulation pairs opposite Fourier frequencies and regards each complex equation as two real equations. It asks for a bijective real derivative after fixing the constant phases.",
+      "credit": "Ma proposed this system and certified solutions in a finite range. The earlier basis problem of Girard and coauthors only requires an orthogonal basis of symmetric unitaries.",
+      "motivation": "Can the same quadratic phases support a regular solution in every odd dimension? Regularity would permit local adjustment of the remaining phases when the equations change slightly.",
+      "statement": "For every odd integer $n=2h+1\\ge 3$, does Ma’s chirped circulant system with $c_i=i$ have a nondegenerate real zero? More precisely, is there a real phase array $\\theta$ with $E_{ij}(\\theta)=0$ for every $0\\le i<j\\le h$ such that the real derivative of $\\theta\\mapsto (E_{ij}(\\theta))_{i<j}$ at this array is bijective?",
+      "title": "Ma’s conjecture on nondegenerate zeros of the chirped circulant system in odd dimensions"
+    },
+    "zh": {
+      "contribution": "题面将符号相反的傅里叶频率配对，把每个复方程视作两个实方程，并要求固定常数相位后的实导数是双射。",
+      "credit": "Ma 提出这一方程组并在有限范围内验证了解的存在。Girard 等人的早期问题只要求存在由对称酉矩阵组成的正交基。",
+      "motivation": "能否在所有奇数维数下用同一规则选取二次相位并得到非退化解？若能，方程有小扰动时就可以在局部调节其余相位。",
+      "statement": "对每个奇数 $n=2h+1\\ge 3$，Ma 的啁啾循环矩阵方程组在 $c_i=i$ 时是否有非退化实零点？具体而言，是否存在实相位数组 $\\theta$，使得对所有 $0\\le i<j\\le h$ 都有 $E_{ij}(\\theta)=0$，并且映射 $\\theta\\mapsto (E_{ij}(\\theta))_{i<j}$ 在此处的实导数是双射？",
+      "title": "Ma 关于奇数维啁啾循环矩阵方程组非退化零点的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261228-154259-FA9B-MaNondegenerateZerosOfTheChirpedCirculantSystem",
+  "review_scope": {
+    "boundary_cases": "Dimension one and even dimensions are excluded. At dimension three there are two phases and one complex equation. The two nonzero frequencies are one and two. The exponent coefficient for the unique row pair reduces to one modulo three.",
+    "correspondence": {
+      "conclusion": "The residual vanishes on every strictly increasing pair of row indices. Its derivative at the same point is a bijective continuous real linear map.",
+      "correspondence": "Every nonzero frequency belongs to precisely one positive and negative pair. The two terms in each pair have the same phase. The constant contributes one before division by the dimension. Adding the dimension before subtracting the larger row index avoids truncated subtraction and leaves the root power unchanged. Half-size plus one inverts two modulo the odd dimension. Treating the complex codomain as a real space gives two coordinates for each pair, hence as many outputs as free phases. A bijective real derivative is equivalent to a nonsingular real Jacobian. Conversely the real and imaginary coordinate derivatives assemble into this map.",
+      "definitions": "Definition 3 uses the positive Fourier sign and even unimodular spectra. Theorem 5 conjugates the second kernel in each overlap. Remark 6 fixes the zero frequency at one, pairs the opposite frequencies and uses the real and imaginary parts above the diagonal.",
+      "hypotheses": "A positive half-size parameter indexes exactly the odd dimensions from three onward. Row indices start at zero. Every row has one free real phase for each positive frequency through the half-size. All spectra have their constant phase fixed. There is no primality restriction.",
+      "reviewer": "site-review-fFplrSxENt1jHSlLc4hv1ZvWIDuULOMiPgisgn54Uc8",
+      "scope": "This point is the prescribed-system assertion only. The basis consequence permits other constructions. The prime reduction later in the paper changes the choice of chirps.",
+      "source_statement": "The first sentence of Conjecture 11 asserts a nondegenerate real zero of the system in Remark 6 for each odd dimension from three onward with the chirp of each row fixed to its index."
+    },
+    "dependencies": "Mathlib real and complex arithmetic, complex exponential and conjugation, finite sums, normed function spaces and the real Fréchet derivative. The source formulas come from Section 2.",
+    "domains": "Finite rows, strictly ordered pairs, real phases, complex-valued kernels and a derivative over the reals. No zero phase variable is introduced for frequency zero.",
+    "nonvacuity": "Each positive half-size admits the zero phase array as an input. The input and output have equal positive real dimension. Ma reports certificates of solutions for the first thirty-three odd sizes starting at three.",
+    "preparer": "site-publication-3155f58f3c2d21e4f0953d70a82823d13f7a961f",
+    "reviewer": "site-review-fFplrSxENt1jHSlLc4hv1ZvWIDuULOMiPgisgn54Uc8",
+    "source_sha256": "128674ff2ff39b5103906ffc6df9318c855adcca8b7fbf8e82519d31c305f417",
+    "target_digest": "3223f2fab1a5e5863d7a6a75d35377b113eaad1af486a477e4658cbc39c522ee"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Qiyuan Ma"
+    ],
+    "locator": "Section 5.1, page 6, Conjecture 11, first sentence on a nondegenerate real solution",
+    "path": "README.md",
+    "prior_credit": "Girard, Leung, Levick, Li, Paulsen, Poon and Watrous related the channel rank to orthogonal bases and treated even dimensions and dimension three. Levick and Rahaman treated a family of prime dimensions. Ma introduced the specified phase system and gave finite certificates.",
+    "revision": "3155f58f3c2d21e4f0953d70a82823d13f7a961f",
+    "sha256": "128674ff2ff39b5103906ffc6df9318c855adcca8b7fbf8e82519d31c305f417"
+  },
+  "source_digest": "128674ff2ff39b5103906ffc6df9318c855adcca8b7fbf8e82519d31c305f417",
+  "sources": {
+    "README.md": {
+      "sha256": "128674ff2ff39b5103906ffc6df9318c855adcca8b7fbf8e82519d31c305f417"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Calculus.FDeriv.Basic\nimport Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic\n\nabbrev MaPhases (h : ℕ) := Fin (h + 1) → Fin h → ℝ\n\nabbrev MaPairs (h : ℕ) := {p : Fin (h + 1) × Fin (h + 1) // p.1 < p.2}\n\nnoncomputable def maRoot (h : ℕ) : ℂ :=\n  Complex.exp (2 * (Real.pi : ℂ) * Complex.I / ((2 * h + 1 : ℕ) : ℂ))\n\nnoncomputable def maKernel {h : ℕ} (θ : MaPhases h) (i : Fin (h + 1))\n    (d : Fin (2 * h + 1)) : ℂ :=\n  (1 + ∑ r : Fin h,\n    Complex.exp (Complex.I * (θ i r : ℂ)) *\n      (maRoot h ^ ((r.val + 1) * d.val) +\n       maRoot h ^ ((2 * h + 1 - (r.val + 1)) * d.val))) /\n  ((2 * h + 1 : ℕ) : ℂ)\n\nnoncomputable def maEquations {h : ℕ} (θ : MaPhases h) (p : MaPairs h) : ℂ :=\n  let i := p.val.1\n  let j := p.val.2\n  ∑ d : Fin (2 * h + 1),\n    maRoot h ^ ((2 * h + 1 + i.val - j.val) * (h + 1) * d.val ^ 2) *\n      maKernel θ i d * star (maKernel θ j d)\n\ndef wishpool_target_prop : Prop :=\n  ∀ h : ℕ, 1 ≤ h → ∃ θ : MaPhases h,\n    maEquations θ = 0 ∧\n      ∃ D : MaPhases h →L[ℝ] (MaPairs h → ℂ),\n        HasFDerivAt maEquations D θ ∧ Function.Bijective D\n",
+    "state": "preparing",
+    "target_digest": "3223f2fab1a5e5863d7a6a75d35377b113eaad1af486a477e4658cbc39c522ee"
+  },
+  "target_id": "proposition"
+}
