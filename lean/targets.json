@@ -9,5 +9,33 @@
   "harness_revision": "2013bfc6f06d0a547d796402183209880f496026",
   "repository": "lean4human/L4H-20261228-154259-FA9B-MaNondegenerateZerosOfTheChirpedCirculantSystem",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3223f2fab1a5e5863d7a6a75d35377b113eaad1af486a477e4658cbc39c522ee",
+      "source": {
+        "revision": "3155f58f3c2d21e4f0953d70a82823d13f7a961f",
+        "path": "README.md",
+        "sha256": "128674ff2ff39b5103906ffc6df9318c855adcca8b7fbf8e82519d31c305f417",
+        "authors": [
+          "Qiyuan Ma"
+        ],
+        "locator": "Section 5.1, page 6, Conjecture 11, first sentence on a nondegenerate real solution",
+        "prior_credit": "Girard, Leung, Levick, Li, Paulsen, Poon and Watrous related the channel rank to orthogonal bases and treated even dimensions and dimension three. Levick and Rahaman treated a family of prime dimensions. Ma introduced the specified phase system and gave finite certificates."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every odd integer $n=2h+1\\ge 3$, does Ma’s chirped circulant system with $c_i=i$ have a nondegenerate real zero? More precisely, is there a real phase array $\\theta$ with $E_{ij}(\\theta)=0$ for every $0\\le i<j\\le h$ such that the real derivative of $\\theta\\mapsto (E_{ij}(\\theta))_{i<j}$ at this array is bijective?",
+          "title": "Ma’s conjecture on nondegenerate zeros of the chirped circulant system in odd dimensions",
+          "value": "A positive answer would construct the bases in every odd dimension within one prescribed family and allow small changes in the equations to be absorbed by local changes in the phases."
+        },
+        "zh": {
+          "statement": "对每个奇数 $n=2h+1\\ge 3$，Ma 的啁啾循环矩阵方程组在 $c_i=i$ 时是否有非退化实零点？具体而言，是否存在实相位数组 $\\theta$，使得对所有 $0\\le i<j\\le h$ 都有 $E_{ij}(\\theta)=0$，并且映射 $\\theta\\mapsto (E_{ij}(\\theta))_{i<j}$ 在此处的实导数是双射？",
+          "title": "Ma 关于奇数维啁啾循环矩阵方程组非退化零点的猜想",
+          "value": "若猜想成立，同一个指定的矩阵族就能在每个奇数维数给出所需的基。方程受到微小扰动时，还能在局部调整相位来补偿。"
+        }
+      }
+    }
+  }
 }
